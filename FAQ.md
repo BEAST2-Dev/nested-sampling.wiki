@@ -2,19 +2,30 @@
 
 The difference between the estimates is the way they are estimated from the nested sampling run. Since these are estimates that require random sampling, they differ from one run to another. When the standard deviation is small, the estimates will be very close, but since your standard deviations is quite large, they differ a bit. Any of these estimates are valid estimates, but make sure to report them with their standard deviation.
 
+
 ## How do I know the sub-chain length is large enough?
 
 NS works in theory if and only if the points generated at each iteration are independent. If you already did an MCMC run and know the effective sample size (ESS) for each parameter, to be sure every parameter in every sample is independent you can take the length of the MCMC run divided by the smallest ESS as sub-chain length. This tend to result in quite large sub-chain lengths.
 
 In practice, we can get away much smaller sub-chain lengths, which you can verify by running multiple NS analysis with increasing sub-chain lengths. If the ML and SD estimates do not substantially differ, you know the shorter sub-chain length was sufficient.
 
+
 ## How many particles do I need?
 
-To start, use only a few particles. This should give you a sense of the information `H`, which is one of the estimates provided by the NS analysis. If you want to comparet 
+To start, use only a few particles. This should give you a sense of the information `H`, which is one of the estimates provided by the NS analysis. If you want to compare two hypotheses, you want the difference between `ML1` and `ML2` to be at least `2*(SD1+SD2)` in order to make sure the difference is not due to randomisation.
 
-## Is NS faster than path sampling/stepping stone?
+If the difference is larger, you do not need more particles.
 
-This depends on many things, but in general, depends on how accurate the estimates should be. For NS, we get an estimate of the SD, which is not available for 
+If the difference is smaller, you can guess how much the SD estimates must shrink to get a difference that is sufficiently large. Since the `SD=sqrt(H/N)`, we have that `N=H/(SD*SD)` and `H` comes from the NS run with a few particles. Run the analysis again, with the increased number of particles, and see if the difference becomes large enough.
+
+If the difference is less than 2, the hypotheses may not be distinguishable -- in terms of Bayes factors, are barely worth mentioning.
+
+
+## Is NS faster than path sampling/stepping stone (PS/SS)?
+
+This depends on many things, but in general, depends on how accurate the estimates should be. For NS, we get an estimate of the SD, which is not available for PS/SS. If the hypotheses have very large differences in MLs, NS requires very few (maybe just 1) particle, and will be very fast. If differences are smaller, more particles may be required, and the run-time of NS is linear in the number of particles.
+
+The parallel implementation makes it possible to run many particles in parallel, giving a many-particle estimate in the same time as a single particle estimate (PS/SS can be parallelised by steps as well).
 
 ## The output is written on screen, which I forgot to save. Can I estimate them directly from the log files?
 
@@ -29,9 +40,10 @@ where the argument after `N` is the `particleCount` you specified in the XML, an
 
 Nested sampling stops automatically when the accuracy in the ML estimate cannot be improved upon. Because it is a stochastic process, some analyses get there faster than others, resulting in different run times.
 
+
 ## Why are the ESSs so low when I open a log file in Tracer?
+
 An NS analysis produces two trace log files: one for the nested sampling run and one with the posterior sample.
 
 The ESSs in Tracer of log files with the posterior samples are meaningless, because the log file is ordered using the nested sampling run. If you look at the trace of the Likelihood, it should show a continuous increasing function. It is not quite clear how to estimate ESSs of a nested sampling run yet, though the number of entries in the posterior log is equal to the maximum theoretical ESS, which is almost surely an overestimate.
 
-Regardless, if you are interested in comparing models, you only need to care about the marginal likelihood estimates.
