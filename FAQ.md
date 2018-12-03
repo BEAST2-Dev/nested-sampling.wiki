@@ -43,7 +43,7 @@ Nested sampling stops automatically when the accuracy in the ML estimate cannot 
 
 ## Why are the ESSs so low when I open a log file in Tracer?
 
-An NS analysis produces two trace log files: one for the nested sampling run and one with the posterior sample.
+An NS analysis produces two trace log files: one for the nested sampling run (say `myFile.log`) and one with the posterior sample (`myFile.posterior.log`).
 
 The ESSs in Tracer of log files with the posterior samples are meaningless, because the log file is ordered using the nested sampling run. If you look at the trace of the Likelihood, it should show a continuous increasing function. It is not quite clear how to estimate ESSs of a nested sampling run yet, though the number of entries in the posterior log is equal to the maximum theoretical ESS, which is almost surely an overestimate.
 
