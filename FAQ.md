@@ -12,7 +12,7 @@ In practice, we can get away much smaller sub-chain lengths, which you can verif
 
 ## How many particles do I need?
 
-To start, use only a few particles. This should give you a sense of the information `H`, which is one of the estimates provided by the NS analysis. If you want to compare two hypotheses, you want the difference between `ML1` and `ML2` to be at least `2*(SD1+SD2)` in order to make sure the difference is not due to randomisation.
+To start, use only a few particles. This should give you a sense of the information `H`, which is one of the estimates provided by the NS analysis. If you want to compare two hypotheses, you want the difference between `ML1` and `ML2` to be at least `2*sqrt(SD1*SD1+SD2*SD2)` in order to make sure the difference is not due to randomisation.
 
 If the difference is larger, you do not need more particles.
 
