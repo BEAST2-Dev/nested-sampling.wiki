@@ -26,8 +26,23 @@ Use
 
 Apart from the parameters for nested sampling, there is a "threads" attribute that allow you to specify the number of threads. All other parameters apply to each individual thread, so with 4 threads and 1 particles there are a total of 4 particles.
 
-At the end of a MultiThreaded NS analysis, SD estimates will be printed for 
+## Getting Multi threaded nested sampling estimates
 
+Probably the best way to think of an n-thread MultiThreadedNS analysis is as if they were n individual NS analyses. At the end of a MultiThreaded NS analysis, SDs will be reported that are the SD estimates for the individual threads, so you should have 4 estimates reported with 4 threads. 
+
+The individual SD estimates have relative high variance, so to get a better estimate of the SD it is better to include all 4 runs than just a single estimate.
+
+You can do this by running the `NSLogAnalyser` app that is part of the NS package, like so:
+
+`/path/to/applauncher NSLogAnalyser -N 1 -noposterior -log 0tracelog.log 1tracelog.log 2tracelog.log 3tracelog.log`
+
+of the shorter
+
+`/path/to/applauncher NSLogAnalyser -N 1 -noposterior -log ?tracelog.log`
+
+where "`-N 1`” indicates there is 1 particle per thread, and “`?tracelog.log`” assumes your log file is called “`tracelog.log`”. MultiThreadedNS will create one trace log file for each thread called “`0tracelog.log`”, “`1tracelog.log`”, etc. so you want to include all of these. 
+
+ML and SD estimates will be reported based on all the MultiThreadedNS runs.
 
 
 ## Posterior sample
