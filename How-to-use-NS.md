@@ -26,6 +26,9 @@ Use
 
 Apart from the parameters for nested sampling, there is a "threads" attribute that allow you to specify the number of threads. All other parameters apply to each individual thread, so with 4 threads and 1 particles there are a total of 4 particles.
 
+At the end of a MultiThreaded NS analysis, SD estimates will be printed for 
+
+
 
 ## Posterior sample
 
