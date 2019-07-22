@@ -2,6 +2,14 @@
 
 The difference between the estimates is the way they are estimated from the nested sampling run. Since these are estimates that require random sampling, they differ from one estimate to another. When the standard deviation is small, the estimates will be very close, but when the standard deviations is quite large, the ML estimates can substantially differ. Regardless, any of the reported estimates are valid estimates, but make sure to report them with their standard deviation.
 
+## What is the difference between the plain, subsample and bootstrap estimate?
+
+Nested sampling produces a sequence of save points with increasing likelihoods L1...Lk, and each likelihood is associated with a series  X1...Xk where Xi associated with likelihood Li is the probability of that a state in the prior has at least likelihood Li. Now, the likelihoods L1...Lk are exactly known, but the Xi values are too complex to calculate. However, we know that they form a sequence of values that is distributed according to a beta(1,N) distribution where N is the number of points for the nested sampling analysis. 
+
+There are different ways to threat this random variable. The simplest is taking the mean value estimate, and Xi=exp(-i/N) as is used in the plain estimate in the output.
+
+An alternative is to randomly sample Xi as a fraction of the previous X(i-1) by multiplying with  a randomly sampled value from the beta(N,1) distribution. This (sampling from beta distribution) can be repeated several times, and the mean and variance of the ML estimate estimated based on the sample. By resampling the likelihoods with replacement at the same time gives the estimate called "subsample estimate”. There is another way to get likelihoods by unraveling the sequence (as described in https://arxiv.org/pdf/1703.09701.pdf Algorithm 2) that produces what is labelled “bootstrap sample”.
+
 
 ## How do I know the sub-chain length is large enough?
 
