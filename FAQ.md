@@ -4,7 +4,7 @@ The difference between the estimates is the way they are estimated from the nest
 
 ## What is the difference between the plain, subsample and bootstrap estimate?
 
-Nested sampling produces a sequence of save points with increasing likelihoods L1...Lk, and each likelihood is associated with a series  X1...Xk where Xi associated with likelihood Li is the probability of that a state in the prior has at least likelihood Li. Now, the likelihoods L1...Lk are exactly known, but the Xi values are too complex to calculate. However, we know that they form a sequence of values that is distributed according to a beta(1,N) distribution where N is the number of points for the nested sampling analysis. 
+Nested sampling produces a sequence of save points with increasing likelihoods L1...Lk, and each likelihood is associated with a series  X1...Xk where Xi associated with likelihood Li is the probability of that a state in the prior has at least likelihood Li. Now, the likelihoods L1...Lk are exactly known, but the X1...Xk values are too complex to calculate. However, we know that they form a sequence of values starting at X1=1 and that following Xi is distributed according to a beta(N,1) distribution times the previous value X(i-1), where N is the number of points for the nested sampling analysis. 
 
 There are different ways to threat this random variable. The simplest is taking the mean value estimate, and Xi=exp(-i/N) as is used in the plain estimate in the output.
 
