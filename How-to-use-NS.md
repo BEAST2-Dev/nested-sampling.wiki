@@ -14,7 +14,7 @@ Here
 * particleCount = number of particles (also known as active points).
 * subChainLength = length of MCMC chain used to generate a new point.
 * chainLength = maximum number of newly generated points.
-* epsilon = used in stopping criterion. Lower means longer time to stop.
+* epsilon = used in stopping criterion. Lower means a higher accuracy in estimating the marginal likelihood, but the run will take a longer time to stop.
 
 Save the XML and you should be able to run with BEAST. The estimates for marginal likelihood and standard deviation will be printed on the screen output.
 
