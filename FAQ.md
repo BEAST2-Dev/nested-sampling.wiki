@@ -15,7 +15,7 @@ An alternative is to randomly sample Xi as a fraction of the previous X(i-1) by 
 
 NS works in theory if and only if the points generated at each iteration are independent. If you already did an MCMC run and know the effective sample size (ESS) for each parameter, to be sure every parameter in every sample is independent you can take the length of the MCMC run divided by the smallest ESS as sub-chain length. This tend to result in quite large sub-chain lengths.
 
-In practice, we can get away much smaller sub-chain lengths, which you can verify by running multiple NS analysis with increasing sub-chain lengths. If the ML and SD estimates do not substantially differ, you know the shorter sub-chain length was sufficient.
+In practice, we can get away much smaller sub-chain lengths, which you can verify by running multiple NS analysis with increasing sub-chain lengths. If the ML and SD estimates do not substantially differ, (you want the difference between `ML1` and `ML2` to be at most `2*sqrt(SD1*SD1+SD2*SD2)`) you know the shorter sub-chain length was sufficient.
 
 
 ## How many particles do I need?
